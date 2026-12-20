@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>租碍重重——大学生租房日记</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+/* ===== 基础 ===== */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --paper:#F8F4EA; --paper2:#FFFCF5; --ink:#221F1C; --ink2:#6A635A;
+  --red:#B0422C; --red-l:#D8795B; --blue:#2C4756; --gold:#C08A2E;
+  --line:#DCD2BF; --shadow:0 18px 40px -24px rgba(60,45,30,.55);
+}
+html{scroll-behavior:smooth}
+body{
+  background:#E7DFD0;
+  color:var(--ink);
+  font-family:"Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:15px; line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+}
+.phone{max-width:480px;margin:0 auto;background:var(--paper);position:relative;overflow:hidden;
+  box-shadow:0 0 60px rgba(60,45,30,.22);min-height:100vh}
+.phone::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(120,100,70,.055) 31px 32px);
+  opacity:.9}
+section{position:relative;z-index:1;padding:52px 24px}
+h1,h2,h3,.serif{font-family:"Noto Serif SC","Songti SC",serif}
+em{font-style:normal;color:var(--red);font-weight:700}
+.small{font-size:12px;color:var(--ink2);line-height:1.7}
+
+/* ===== 顶部进度 ===== */
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;
+  padding:10px 20px;background:rgba(248,244,234,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(160,140,110,.22);font-size:11px;letter-spacing:.12em;color:var(--ink2)}
+.topbar b{font-family:"Noto Serif SC",serif;font-size:13px;letter-spacing:.18em;color:var(--ink);font-weight:700}
+.pbar{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--red);transition:width .1s linear}
+
+/* ===== 侧边导航点 ===== */
+.dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:11px}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(60,45,30,.22);display:block;transition:.25s;cursor:pointer}
+.dots i.on{background:var(--red);transform:scale(1.45)}
+@media(max-width:520px){.dots{right:8px;gap:9px}.dots i{width:5px;height:5px}}
+
+/* ===== 通用块 ===== */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.kicker{display:inline-block;font-size:11px;letter-spacing:.22em;color:var(--red);
+  border:1px solid rgba(176,66,44,.35);padding:3px 9px;border-radius:2px;margin-bottom:14px}
+.h2{font-size:26px;line-height:1.4;font-weight:900;letter-spacing:.01em}
+.lede{margin-top:12px;color:#4A443C;font-size:14.5px}
+.page-no{position:absolute;right:22px;top:26px;font-family:"Noto Serif SC",serif;font-size:11px;
+  letter-spacing:.2em;color:rgba(60,45,30,.35)}
+.tape{position:absolute;width:92px;height:24px;background:rgba(214,190,140,.5);
+  border-left:1px dashed rgba(255,255,255,.6);border-right:1px dashed rgba(255,255,255,.6);
+  transform:rotate(-3deg);top:-10px;left:50%;margin-left:-46px;opacity:.85}
+
+/* ===== 封面 ===== */
+.cover{padding-top:46px;padding-bottom:34px;text-align:left}
+.cover h1{margin-top:0;font-size:66px;line-height:1.02;font-weight:900;letter-spacing:.04em}
+.cover h1 span{display:block}
+.cover h1 span:nth-child(2){color:var(--red);padding-left:26px}
+.cover-sub{margin-top:16px;font-family:"Noto Serif SC",serif;font-size:16px;letter-spacing:.1em;color:#4A443C}
+.hero{margin-top:22px;position:relative;background:#fff;padding:8px 8px 6px;box-shadow:var(--shadow);transform:rotate(-1.2deg)}
+.hero img{display:block;width:100%;height:auto}
+.hero figcaption{font-size:11px;color:var(--ink2);padding:6px 2px 0;letter-spacing:.02em}
+.cover-lede{margin-top:22px;font-size:14px;line-height:1.9;color:#3E3931;
+  border-left:3px solid var(--red);padding-left:12px}
+.startbtn{margin-top:26px;display:inline-block;background:var(--ink);color:#F8F4EA;font-size:13px;
+  letter-spacing:.16em;padding:11px 22px;border-radius:2px;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+
+/* ===== 序：三个数 ===== */
+.intro .bignum{display:flex;flex-direction:column;gap:20px;margin-top:26px}
+.numcard{background:var(--paper2);border:1px solid var(--line);padding:20px 18px;position:relative;box-shadow:var(--shadow)}
+.numcard .v{font-family:"Noto Serif SC",serif;font-size:46px;font-weight:900;line-height:1;color:var(--red)}
+.numcard .v small{font-size:17px;margin-left:2px}
+.numcard .k{margin-top:10px;font-size:13.5px;color:#403A33}
+.numcard .src{margin-top:6px;font-size:10.5px;color:#948B7D;letter-spacing:.02em}
+.numcard:nth-child(2) .v{color:var(--blue)}
+.numcard:nth-child(3) .v{color:var(--gold)}
+.intro blockquote{margin-top:26px;font-family:"Noto Serif SC",serif;font-size:16px;line-height:2;
+  color:#3A342C;padding:18px 16px;background:rgba(255,252,245,.8);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* ===== 日记 ===== */
+.diary{background:#F1EADB}
+.diary-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px}
+.diary-head .cnt{font-size:11px;color:var(--ink2);letter-spacing:.1em}
+.cardwrap{position:relative;min-height:392px}
+.dcard{position:absolute;inset:0;background:var(--paper2);border:1px solid var(--line);
+  padding:26px 20px 20px;box-shadow:var(--shadow);opacity:0;transform:translateX(28px) rotate(1.5deg);
+  transition:.45s cubic-bezier(.2,.7,.2,1);pointer-events:none;display:flex;flex-direction:column}
+.dcard.on{opacity:1;transform:none;pointer-events:auto}
+.dcard .dt{display:flex;align-items:center;gap:10px;font-family:"Noto Serif SC",serif;
+  font-size:19px;font-weight:700}
+.dcard .dt .w{margin-left:auto;font-family:"Noto Sans SC",sans-serif;font-size:11px;color:var(--ink2);font-weight:400}
+.dcard .rule{height:1px;background:var(--line);margin:12px 0 14px}
+.dcard .txt{font-size:14.5px;line-height:2;color:#332E27;min-height:120px;
+  font-family:"Noto Serif SC",serif}
+.dcard .chips{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.chip{font-size:12px;line-height:1.6;background:rgba(176,66,44,.07);border-left:2px solid var(--red);
+  padding:7px 10px;color:#5A3A30}
+.dcard .note{font-size:10.5px;color:#9A9183;margin-top:10px;line-height:1.6}
+.dnav{display:flex;align-items:center;gap:10px;margin-top:16px}
+.dnav button{flex:0 0 auto;width:42px;height:38px;border:1px solid var(--line);background:var(--paper2);
+  color:var(--ink);font-size:15px;cursor:pointer;border-radius:2px;transition:.2s}
+.dnav button:active{background:var(--ink);color:var(--paper2)}
+.dnav .track{flex:1;height:2px;background:rgba(120,100,70,.18);position:relative}
+.dnav .track i{position:absolute;left:0;top:0;height:2px;background:var(--red);transition:.35s;width:14%}
+.hint-swipe{text-align:center;font-size:10.5px;color:#9A9183;letter-spacing:.1em;margin-top:8px}
+
+/* ===== 计算器 ===== */
+.calc{background:var(--paper)}
+.calcbox{background:var(--paper2);border:1px solid var(--line);margin-top:22px;padding:22px 18px 18px;box-shadow:var(--shadow)}
+.slider-row{margin-bottom:22px}
+.slider-row .lb{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:#403A33}
+.slider-row .lb b{font-family:"Noto Serif SC",serif;font-size:22px;font-weight:900}
+.slider-row .lb b span{font-size:12px;font-weight:400;color:var(--ink2);margin-left:2px}
+input[type=range]{-webkit-appearance:none;width:100%;height:26px;background:transparent;margin-top:6px}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:rgba(120,100,70,.25);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;
+  background:var(--red);border:3px solid var(--paper2);box-shadow:0 2px 8px rgba(176,66,44,.45);margin-top:-9px}
+input[type=range]::-moz-range-track{height:3px;background:rgba(120,100,70,.25)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--red);border:3px solid #fff}
+.result{display:flex;align-items:center;gap:16px;margin-top:4px;padding-top:18px;border-top:1px dashed var(--line)}
+.ring{position:relative;width:104px;height:104px;flex:0 0 auto;border-radius:50%;
+  background:conic-gradient(var(--red) 0deg,var(--red) 0deg,rgba(120,100,70,.14) 0deg);transition:.3s}
+.ring::after{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--paper2)}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2;
+  font-family:"Noto Serif SC",serif;font-size:23px;font-weight:900}
+.ring b i{font-size:11px;font-style:normal;margin-left:1px;color:var(--ink2)}
+.verdict{font-size:13px;line-height:1.8;color:#3E3931}
+.verdict .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:2px;margin-bottom:6px;
+  background:rgba(176,66,44,.1);color:var(--red);letter-spacing:.08em}
+.cost{margin-top:20px;background:rgba(44,71,86,.05);border:1px dashed rgba(44,71,86,.3);padding:16px 14px}
+.cost .ct{font-size:12px;letter-spacing:.1em;color:var(--blue);margin-bottom:10px}
+.cost table{width:100%;border-collapse:collapse;font-size:12.5px}
+.cost td{padding:5px 0;color:#3E3931}
+.cost td:last-child{text-align:right;font-family:"Noto Serif SC",serif}
+.cost tr.total td{border-top:1px solid rgba(44,71,86,.25);padding-top:10px;font-weight:700;color:var(--blue)}
+.cost .cin{margin-top:10px;font-size:11.5px;color:var(--ink2);line-height:1.7}
+
+/* ===== 踩坑榜 ===== */
+.pits{background:#F1EADB}
+.bars{margin-top:24px;display:flex;flex-direction:column}
+.brow{display:block;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px dashed rgba(120,100,70,.25);
+  padding:12px 0 10px;cursor:pointer;font-family:inherit;color:inherit}
+.brow .bl{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;gap:8px}
+.brow .bl span:first-child{color:#332E27}
+.brow .bl b{font-family:"Noto Serif SC",serif;font-size:17px;color:var(--red);white-space:nowrap}
+.btrack{height:6px;background:rgba(120,100,70,.13);margin-top:7px;position:relative;overflow:hidden}
+.bfill{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red-l),var(--red));
+  transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.in .bfill{width:var(--w)}
+.bcase{max-height:0;overflow:hidden;transition:max-height .4s ease;font-size:12px;color:#5A544A;line-height:1.8}
+.brow.open .bcase{max-height:160px}
+.bcase p{padding:8px 0 10px;border-left:2px solid rgba(176,66,44,.4);padding-left:10px}
+.pitnote{margin-top:22px;font-size:12px;color:#6A635A;line-height:1.9;background:rgba(255,252,245,.7);padding:14px;border:1px solid var(--line)}
+
+/* ===== 押金维权小测 ===== */
+.quiz{background:var(--paper)}
+.qbox{margin-top:22px;background:var(--paper2);border:1px solid var(--line);padding:20px 18px;box-shadow:var(--shadow)}
+.qmeta{font-size:11px;letter-spacing:.12em;color:var(--ink2);display:flex;justify-content:space-between}
+.qtitle{font-family:"Noto Serif SC",serif;font-size:16.5px;line-height:1.7;margin:10px 0 16px}
+.opt{display:block;width:100%;text-align:left;font-family:inherit;font-size:13.5px;line-height:1.7;color:#332E27;
+  background:#FCF8F0;border:1px solid var(--line);padding:12px 13px;margin-bottom:9px;border-radius:2px;cursor:pointer;transition:.2s}
+.opt:hover{border-color:var(--red)}
+.opt.ok{background:rgba(60,110,80,.1);border-color:#3E6E50}
+.opt.bad{background:rgba(176,66,44,.09);border-color:var(--red)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:6px;font-size:12.5px;line-height:1.85;color:#3E3931;border-left:2px solid var(--red);padding-left:10px;display:none}
+.fb.show{display:block}
+.qnext{margin-top:14px;background:var(--ink);color:var(--paper2);border:0;padding:10px 20px;font-size:12.5px;
+  letter-spacing:.12em;border-radius:2px;cursor:pointer;display:none}
+.qnext.show{display:inline-block}
+.qscore{margin-top:16px;padding:16px;background:rgba(44,71,86,.06);border:1px dashed rgba(44,71,86,.35);display:none}
+.qscore.show{display:block}
+.qscore b{font-family:"Noto Serif SC",serif;font-size:30px;color:var(--blue)}
+
+/* ===== 自查清单 ===== */
+.check{background:#F1EADB}
+.clist{margin-top:20px;display:flex;flex-direction:column;gap:2px}
+.ck{display:flex;align-items:flex-start;gap:11px;padding:12px 12px;background:var(--paper2);
+  border:1px solid var(--line);cursor:pointer;transition:.2s;font-size:13px;line-height:1.7;color:#3A342C}
+.ck .box{flex:0 0 auto;width:17px;height:17px;border:1.5px solid #A99B84;margin-top:4px;position:relative;transition:.2s}
+.ck.done{border-color:#9BB3A3;background:#FAFCF8}
+.ck.done .box{background:#3E6E50;border-color:#3E6E50}
+.ck.done .box::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:9px;
+  border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(42deg)}
+.ck.done .tx{color:#7C857C;text-decoration:line-through;text-decoration-color:rgba(60,110,80,.4)}
+.meter{margin-top:20px;background:var(--paper2);border:1px solid var(--line);padding:18px}
+.meter .mt{font-size:11px;letter-spacing:.12em;color:var(--ink2)}
+.meter .mv{font-family:"Noto Serif SC",serif;font-size:40px;font-weight:900;line-height:1.1;margin-top:6px;color:var(--red)}
+.meter .mv span{font-size:13px;color:var(--ink2);font-weight:400;margin-left:4px}
+.mtrack{height:8px;background:rgba(120,100,70,.15);margin-top:12px;position:relative}
+.mtrack i{position:absolute;left:0;top:0;height:100%;width:100%;background:var(--red);transition:.5s}
+.meter .md{font-size:12.5px;line-height:1.85;margin-top:12px;color:#3E3931}
+
+/* ===== 新规 ===== */
+.law{background:var(--paper)}
+.lawcards{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lc{position:relative;height:168px;perspective:900px;cursor:pointer}
+.lc .inner{position:absolute;inset:0;transition:transform .6s;transform-style:preserve-3d}
+.lc.flip .inner{transform:rotateY(180deg)}
+.lc .f,.lc .b{position:absolute;inset:0;backface-visibility:hidden;padding:14px 13px;
+  border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between}
+.lc .f{background:var(--paper2)}
+.lc .b{background:var(--ink);color:#EDE5D6;transform:rotateY(180deg);font-size:11.5px;line-height:1.75}
+.lc .f .t{font-family:"Noto Serif SC",serif;font-size:15px;font-weight:700;line-height:1.5}
+.lc .f .n{font-size:11px;color:var(--ink2);letter-spacing:.08em}
+.lc .f .tap{font-size:10px;color:var(--red);letter-spacing:.1em}
+.lawfoot{margin-top:18px;font-size:11.5px;color:var(--ink2);line-height:1.9}
+
+/* ===== 来源 ===== */
+.srcs{background:#F1EADB}
+.srcs ol{margin-top:18px;padding-left:20px;font-size:12px;color:#4A443C;line-height:1.9}
+.srcs ol li{margin-bottom:8px}
+.srcs a{color:var(--blue);text-decoration:none;border-bottom:1px solid rgba(44,71,86,.3);word-break:break-all}
+.meta{margin-top:26px;border-top:1px solid var(--line);padding-top:18px;font-size:11.5px;color:var(--ink2);line-height:2}
+.meta .fill{display:inline-block;min-width:86px;border-bottom:1px dashed #A99B84;color:var(--ink);outline:none}
+.end{margin-top:30px;text-align:center;font-family:"Noto Serif SC",serif;font-size:13px;
+  letter-spacing:.2em;color:#8C8272}
+.end b{display:block;font-size:20px;color:var(--ink);letter-spacing:.1em;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="topbar"><b>租碍重重</b><span id="pct">00%</span><i class="pbar" id="pbar"></i></div>
+  <nav class="dots" id="dots"></nav>
+
+  <!-- ===== 封面 ===== -->
+  <section class="cover" id="s-cover" data-name="封面">
+    <h1><span>租碍</span><span>重重</span></h1>
+    <div class="cover-sub">—— 大学生租房日记 ——</div>
+    <figure class="hero">
+      <img src="assets/hero.jpg" alt="手绘速写：大学生拖着行李箱站在贴满单间出租小广告的楼道里">
+      <figcaption>图｜第一次站在楼道里，看墙上贴满的“单间出租”</figcaption>
+    </figure>
+    <p class="cover-lede">这不是一本造出来的故事。7 篇日记，对应 7 个被反复调查证实的处境；9 个坑，来自 1546 份青年问卷和 229 份毕业生问卷；1 部新规，2025 年 9 月 15 日刚落地。</p>
+    <span class="startbtn">向下滑动，翻开日记 ↓</span>
+  </section>
+
+  <!-- ===== 序 ===== -->
+  <section class="intro" id="s-intro" data-name="序">
+    <span class="page-no">序</span>
+    <span class="kicker rv">先看三个数字</span>
+    <h2 class="h2 rv">租房这件事，<br>不是“运气差”</h2>
+    <p class="lede rv">在进入日记之前，先把三份公开调查的结论摆出来——它们说明，租房踩坑是结构性的，而不是某个人的不谨慎。</p>
+    <div class="bignum">
+      <div class="numcard rv">
+        <div class="v">79.8<small>%</small></div>
+        <div class="k">受访青年表示自己在租房这件事上“踩过坑”</div>
+        <div class="src">中国青年报社社会调查中心 · 1546 名受访青年 · 2021</div>
+      </div>
+      <div class="numcard rv">
+        <div class="v">47.91<small>%</small></div>
+        <div class="k">受访者本人或亲友遇到过“退房不退押金”</div>
+        <div class="src">中青校媒大学生租房调查 · 2022</div>
+      </div>
+      <div class="numcard rv">
+        <div class="v">72.92<small>%</small></div>
+        <div class="k">毕业生把月租预算压在 1500 元以内</div>
+        <div class="src">广州市房地产中介协会 · 229 份有效问卷 · 2025</div>
+      </div>
+    </div>
+    <blockquote class="rv">“我一直以为是自己不会找房子。<br>看完数据才知道，是房子不打算好好被找到。”</blockquote>
+  </section>
+
+  <!-- ===== 日记 ===== -->
+  <section class="diary" id="s-diary" data-name="日记">
+    <span class="page-no">01</span>
+    <div class="diary-head">
+      <div>
+        <span class="kicker rv">七页日记</span>
+        <h2 class="h2 rv">从找房到退租，<br>一年零两个月</h2>
+      </div>
+      <div class="cnt" id="dcnt">1 / 7</div>
+    </div>
+    <div class="cardwrap" id="cardwrap"></div>
+    <div class="dnav">
+      <button id="dprev" aria-label="上一篇">←</button>
+      <div class="track"><i id="dtrack"></i></div>
+      <button id="dnext" aria-label="下一篇">→</button>
+    </div>
+    <div class="hint-swipe">轻点左右箭头，或直接滑动卡片</div>
+  </section>
+
+  <!-- ===== 计算器 ===== -->
+  <section class="calc" id="s-calc" data-name="算一算">
+    <span class="page-no">02</span>
+    <span class="kicker rv">动手算一次</span>
+    <h2 class="h2 rv">你的房租，<br>吃掉了几成工资？</h2>
+    <p class="lede rv">拖动两个滑块。左边是你税后到手月薪，右边是你准备付的房租。下面会实时算出“租金收入比”——这是租房研究里最常用的一把尺子。</p>
+    <div class="calcbox rv">
+      <div class="slider-row">
+        <div class="lb"><span>月薪（税后）</span><b id="salaryV">4500<span>元</span></b></div>
+        <input type="range" id="salary" min="2000" max="15000" step="100" value="4500">
+      </div>
+      <div class="slider-row">
+        <div class="lb"><span>月租</span><b id="rentV">1100<span>元</span></b></div>
+        <input type="range" id="rent" min="400" max="5000" step="50" value="1100">
+      </div>
+      <div class="result">
+        <div class="ring" id="ring"><b id="ratio">24<i>%</i></b></div>
+        <div class="verdict" id="verdict">
+          <span class="tag">理性区间</span>
+          <div id="vtext"></div>
+        </div>
+      </div>
+      <div class="cost">
+        <div class="ct">顺带算一下：住进去那天，你要先掏出多少钱</div>
+        <table>
+          <tr><td>押一付三（4 个月租金）</td><td id="c1">4400 元</td></tr>
+          <tr><td>中介费（按半月租金估）</td><td id="c2">550 元</td></tr>
+          <tr class="total"><td>首次入住现金支出</td><td id="c3">4950 元</td></tr>
+        </table>
+        <div class="cin" id="cin"></div>
+      </div>
+    </div>
+    <p class="small rv" style="margin-top:14px">参照值：2025 年兰州城镇人均可支配收入折算月均约 4388 元，58 同城口径下兰州城关周边一室月租约 1088 元，即约 24.8%；广州 54.15% 的毕业生租金收入比落在 20%–30% 之间。<br>中介费无全国统一定价，此处按行业常见的“半月租金”估算，实际请以当地规定与合同为准。</p>
+  </section>
+
+  <!-- ===== 踩坑榜 ===== -->
+  <section class="pits" id="s-pits" data-name="踩坑榜">
+    <span class="page-no">03</span>
+    <span class="kicker rv">踩坑图鉴</span>
+    <h2 class="h2 rv">九个坑，<br>按遇到的人排了个序</h2>
+    <p class="lede rv">同一份大学生租房调查里，九类问题被受访者逐项勾选。点开每一条，能看到一个真实报道过的案例。</p>
+    <div class="bars" id="bars"></div>
+    <div class="pitnote rv">最“冷门”的一条是 16.68% 的租金贷——看上去比例不高，但换算过来，每六个人里就有一个被要求用贷款付房租。而当平台跑路，欠的贷款仍然挂在租客名下。</div>
+  </section>
+
+  <!-- ===== 押金小测 ===== -->
+  <section class="quiz" id="s-quiz" data-name="押金小测">
+    <span class="page-no">04</span>
+    <span class="kicker rv">三题小测</span>
+    <h2 class="h2 rv">押金被扣时，<br>你会怎么做？</h2>
+    <p class="lede rv">三个场景，都改编自 2024—2025 年公开报道的纠纷。选一个最接近你真实反应的答案。</p>
+    <div class="qbox rv" id="qbox">
+      <div class="qmeta"><span id="qidx">第 1 题 / 共 3 题</span><span id="qscore-live">得分 0</span></div>
+      <div class="qtitle" id="qtitle"></div>
+      <div id="qopts"></div>
+      <div class="fb" id="qfb"></div>
+      <button class="qnext" id="qnext">下一题 →</button>
+      <div class="qscore" id="qscore">
+        <b id="qfinal">0 / 3</b>
+        <div id="qsum" style="font-size:13px;line-height:1.9;margin-top:8px"></div>
+        <button class="qnext show" id="qretry" style="margin-top:14px">再测一次</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 自查清单 ===== -->
+  <section class="check" id="s-check" data-name="自查">
+    <span class="page-no">05</span>
+    <span class="kicker rv">带走这一页</span>
+    <h2 class="h2 rv">签合同前，<br>勾掉这 8 件事</h2>
+    <p class="lede rv">勾选你“确实做到了”的项，下面的风险条会实时变化。这是全篇唯一能立刻用上的部分。</p>
+    <div class="clist" id="clist"></div>
+    <div class="meter">
+      <div class="mt">押金与纠纷风险指数</div>
+      <div class="mv" id="mv">100<span>／100</span></div>
+      <div class="mtrack"><i id="mtrack"></i></div>
+      <div class="md" id="md"></div>
+    </div>
+  </section>
+
+  <!-- ===== 新规 ===== -->
+  <section class="law" id="s-law" data-name="新规">
+    <span class="page-no">06</span>
+    <span class="kicker rv">2025 年 9 月 15 日起</span>
+    <h2 class="h2 rv">这次，<br>规则站在租客这边</h2>
+    <p class="lede rv">《住房租赁条例》（国务院令第 812 号）已正式施行。点开卡片，看它到底管了什么。</p>
+    <div class="lawcards" id="lawcards"></div>
+    <p class="lawfoot rv">条例之外，还有一条现实经验：押金纠纷金额通常在一两千元，打官司的时间成本远高于这笔钱——这正是很多人放弃的原因。所以，证据要在签合同那天就开始留。</p>
+  </section>
+
+  <!-- ===== 来源 ===== -->
+  <section class="srcs" id="s-src" data-name="数据来源">
+    <span class="page-no">07</span>
+    <span class="kicker rv">数据来源与口径</span>
+    <h2 class="h2 rv">每一个数字，<br>都能被追溯到</h2>
+    <p class="lede rv">本页所有比例与金额均引自公开调查、政府公报或主流媒体报道，未做二次加工；计算器部分为交互推算，不构成任何租房建议。</p>
+    <ol>
+      <li>中国青年报社社会调查中心联合问卷网，1546 名受访青年，79.8% 表示租房踩过坑。<a href="http://edu.people.com.cn/n1/2021/0812/c1006-32190222.html" target="_blank" rel="noopener">人民网 · 2021-08-12</a></li>
+      <li>中青校媒《超七成受访大学生本人或亲友曾遭遇租房难题》，九类租房问题占比。<a href="http://www.news.cn/politics/2022-06/17/c_1128748914.htm" target="_blank" rel="noopener">新华网 · 2022-06-17</a></li>
+      <li>广州市房地产中介协会《2025 年高校毕业生广州住房租赁情况分析》，有效问卷 229 份：预算分布、租金收入比、通勤关注度、房源与描述不符比例。<a href="https://view.inews.qq.com/a/20250812A05BDJ00" target="_blank" rel="noopener">腾讯新闻 · 2025-08-12</a></li>
+      <li>中指研究院《2025 年中租客大调查》，有效样本 5286 份：62% 月租 1000–3000 元，72% 租金收入比 10%–30%。<a href="https://finance.sina.com.cn/wm/2025-07-30/doc-infifzsu9992606.shtml" target="_blank" rel="noopener">新浪财经 · 2025-07-30</a></li>
+      <li>兰州市人力资源和社会保障局《2025 年度兰州市人力资源和社会保障事业发展统计公报》：城镇居民人均可支配收入 52660 元；一类地区最低工资 2200 元/月。<a href="http://rsj.lanzhou.gov.cn/art/2026/6/4/art_10649_1708847.html" target="_blank" rel="noopener">兰州市人社局 · 2026-06-04</a></li>
+      <li>58 同城兰州租金行情：2025 年兰州整租月均 1191.67 元，城关周边一室年均 1088.33 元。<a href="https://mob.58.com/zujin/lz-yuzhongxian/" target="_blank" rel="noopener">58 同城租房</a></li>
+      <li>《住房租赁条例》，国务院令第 812 号，2025 年 9 月 15 日起施行（第八条备案、第九条实名与不得擅自进入、第十条押金）。<a href="https://www.gov.cn/gongbao/2025/issue_12186/202507/content_7034094.html" target="_blank" rel="noopener">中国政府网</a></li>
+      <li>押金难退与“黑中介”报道：<a href="http://epaper.legaldaily.com.cn/fzrb/content/20250804/Articel08005GN.htm" target="_blank" rel="noopener">法治日报 · 2025-08-04</a>；<a href="https://news.cctv.cn/2024/08/30/ARTIiGnGwLdAzYShhpJW6RDC240830.shtml" target="_blank" rel="noopener">央视网 · 2024-08-30</a>；<a href="http://legal.gmw.cn/2025-09/08/content_38270653.htm" target="_blank" rel="noopener">光明网 · 串串房甲醛 · 2025-09-08</a></li>
+      <li>聊城 12345 押金投诉 48 小时处置案例（押金 1500 元）。<a href="https://www.mohurd.gov.cn/xinwen/dfxx/art/2025/art_901c8652d1a74c78875ccb1477562b8a.html" target="_blank" rel="noopener">住房和城乡建设部 · 2025-11-25</a></li>
+    </ol>
+    <div class="end"><b>日记到此为止</b>房子是租的，日子不是</div>
+  </section>
+</div>
+
+<script>
+/* ================= 数据 ================= */
+const DIARY = [
+  {
+    d:"7 月 1 日", w:"晴 32℃ · 找房第 1 天",
+    txt:"在 App 上刷了六个小时，收藏 23 套，真正约得上看房的只有 3 套。两套回复“已租出”，一套说“价格刚调过”。<br>我以为是我不够快。",
+    chips:["77.29% 的毕业生认为“理想房源少”","90.39% 把通勤距离放在决策第一位"],
+    note:"数据：广州市房地产中介协会 2025 年毕业生租房调查（有效样本 229 份）"
+  },
+  {
+    d:"7 月 4 日", w:"阴 · 看房第 1 套",
+    txt:"图片里是原木风精装、落地窗。到了现场，是一间朝北的隔断房，窗对着天井，床垫上还有上一任的水渍。<br>中介说：“照片是样板间，这间性价比更高。”",
+    chips:["58.08% 遭遇过“房源与描述不符”","79.8% 的受访青年表示租房踩过坑"],
+    note:"数据：广州市房地产中介协会 2025；中国青年报社社会调查中心 2021"
+  },
+  {
+    d:"7 月 6 日", w:"雨 · 签约",
+    txt:"押一付三，加半个月中介费。合同是中介手机里的一份模板，签完只给我一张截图。<br>我没要房产证，也没问房东是谁。",
+    chips:["38.72% 没有签订具有法律效力的合同","42.60% 入住期间被要求支付额外费用"],
+    note:"数据：中青校媒大学生租房调查 2022"
+  },
+  {
+    d:"7 月 10 日", w:"晴 · 入住第 1 天",
+    txt:"厨房和厕所之间只有半扇门，另外半边用一块布帘挡着。看房时那块帘子是拉上的。<br>电费 1.2 元/度，水费另算，合同里没有写。",
+    chips:["该“半扇门”细节来自羊城晚报 2025 年 8 月报道的真实案例","42.60% 遇到过入住后被加收费用"],
+    note:"案例：羊城晚报《毕业季租房图鉴》2025-08-12"
+  },
+  {
+    d:"8 月 15 日", w:"闷热 · 入住第 36 天",
+    txt:"关窗开空调，眼睛开始刺痛。买了试纸，颜色深得不敢看。中介说“新房都这样，通通风就好”。<br>上海有位租客测出 0.185 mg/m³，国家标准是 0.08。",
+    chips:["37.89% 租到的房屋存在装修污染","“串串房”甲醛超标纠纷 2025 年仍在密集出现"],
+    note:"案例：光明网 2025-09-08（CMA 检测甲醛 0.185 mg/m³，限值 0.08）"
+  },
+  {
+    d:"次年 7 月", w:"阴 · 退租",
+    txt:"退租那天，房东列了张单子：墙面钉眼 300，洗衣机漏水 400，保洁 200。<br>那台洗衣机，我入住第一天就在漏水。押金 1700，最后退了 1500。",
+    chips:["47.91% 遇到过退房不退押金","第三方投诉平台上“租房 押金”相关投诉上万条"],
+    note:"案例：法治日报 2025-08-04（南京学生押金 1700 元，最终只退回 1500 元）"
+  },
+  {
+    d:"又过 20 天", w:"阴转晴 · 维权",
+    txt:"我把聊天记录、转账凭证、入住当天的照片整理成一个文件夹，打了 12345，也向住建部门反映了情况。<br>两天后，对方主动联系我。<br>原来不是没办法，是没人告诉我办法。",
+    chips:["聊城一租客投诉押金 1500 元，48 小时内被责令退还","《住房租赁条例》2025-09-15 起施行"],
+    note:"案例：住房和城乡建设部 2025-11-25 通报"
+  }
+];
+
+const PITS = [
+  {p:48.85, t:"续租时被不合理涨租", c:"租约到期前一个月，房东通知“续租每月加 300，不接受就月底搬走”。搬家成本、通勤重算，多数人只能接受。"},
+  {p:47.91, t:"退房时押金不退", c:"南京一名学生退租后，1700 元押金拖了两个多月，最终通过起诉只拿回 1500 元，剩余 200 元再无着落。"},
+  {p:42.60, t:"入住后被加收费用", c:"水电按 1.2 元/度结算、公摊电费、保洁费、门禁卡费——合同里一条都没写，账单上一条不少。"},
+  {p:38.72, t:"没签有法律效力的合同", c:"合同只存在于中介的小程序里，退租时小程序已无法打开，租期、押金条款一概查不到。"},
+  {p:37.89, t:"房屋存在装修污染", c:"上海一名租客自测甲醛 0.284 mg/m³，CMA 复检 0.185 mg/m³，国家标准限值 0.08 mg/m³。"},
+  {p:26.64, t:"房东或管家中途毁约", c:"住到一半被通知“房子要卖/要自住”，限期搬离，违约金一句“按合同来”就带过。"},
+  {p:26.46, t:"二房东赚差价", c:"与二房东签约、交了一年租金，真正的房东却从未收到钱，最后被要求限期腾房。"},
+  {p:23.16, t:"维修义务不履行", c:"热水器坏了三周没人修，房东说“能用就行”，最后自己掏钱换，退租时还被算成“改动房屋设施”。"},
+  {p:16.68, t:"被要求用租金贷付房租", c:"签合同时被引导做“分期”，实际是一笔个人贷款。平台跑路后，房子没了，贷款还在自己名下。"}
+];
+
+const LAWS = [
+  {t:"押金怎么扣，必须写进合同", n:"第十条", b:"出租人收取押金的，应当在合同中约定押金数额、返还时间以及扣减押金的情形；除合同约定的情形外，无正当理由不得扣减押金。"},
+  {t:"合同可以自己去备案", n:"第八条", b:"出租人应通过住房租赁管理服务平台等方式备案；出租人未办理的，承租人可以办理备案，且备案不得收取任何费用。"},
+  {t:"实名签约，房东不得擅自进门", n:"第八、九条", b:"双方应实名签订合同；出租人须出示身份证明和权属证明；除经承租人同意或依法可进入外，不得擅自进入租赁住房。"},
+  {t:"中介不得代收代付租金押金", n:"经纪机构条款", b:"住房租赁经纪机构和网络平台经营者不得代收、代付住房租金和押金——这条直接冲着“中介卷款跑路”而来。"}
+];
+
+const QUIZ = [
+  {
+    q:"退租时，房东说“墙面有几个钉眼，押金扣 800”，但合同里没写这一条。",
+    a:[
+      {t:"算了，几百块钱不值得折腾", ok:0, f:"这正是多数人的选择，也是“押金难退”长期存在的原因：维权成本高于争议金额。但《条例》第十条已明确，合同未约定的情形不得扣减押金。"},
+      {t:"拍照留存现状，书面要求对方列出扣款依据和金额", ok:1, f:"正确。先固定证据（照片、视频、聊天记录、转账凭证），再要求对方书面说明扣款依据——这是后续投诉、调解、起诉的基础。"},
+      {t:"直接报警说房东诈骗", ok:0, f:"押金争议通常属民事纠纷，警方多建议调解或走诉讼。报警不是第一步，把证据固定住才是。"}
+    ]
+  },
+  {
+    q:"中介承诺“15 个工作日后自动退押金”，一个月过去只回复“在排单”。",
+    a:[
+      {t:"继续等，反正钱跑不掉", ok:0, f:"报道里的樊女士就是这样被拖了一个多月，直到小程序都打不开了。拖延本身就是一种策略。"},
+      {t:"整理证据，向 12345 和住建部门投诉，必要时起诉", ok:1, f:"正确。聊城的案例中，租客通过 12345 反映押金 1500 元被拖欠，系统比对发现企业未备案，48 小时内被责令退还。"},
+      {t:"在社交平台发帖曝光，让对方“社会性死亡”", ok:0, f:"情绪可以理解，但对拿回押金帮助有限，措辞不当还可能带来风险。投诉渠道比舆论更直接。"}
+    ]
+  },
+  {
+    q:"入住一周，嗓子疼、眼睛干，怀疑甲醛超标。",
+    a:[
+      {t:"多开窗通风，忍一忍就过去了", ok:0, f:"装修污染是 37.89% 的受访者遇到过的问题。甲醛释放周期以年计，通风并不能解决根本问题，健康风险却由你承担。"},
+      {t:"委托有 CMA 资质的机构检测，凭报告要求治理、解约并退押金", ok:1, f:"正确。司法实践中，CMA 检测报告是关键证据。上海案例中，租客正是凭报告推动房东退还押金和剩余租金。"},
+      {t:"直接搬走，不打招呼也不再付租金", ok:0, f:"单方搬离可能被认定为违约，押金反而更难要回。正确顺序是：检测取证 → 书面提出解约 → 协商或投诉。"}
+    ]
+  }
+];
+
+const CHECKS = [
+  "看过房东身份证与房产证（或授权委托书），确认签约人就是产权人",
+  "合同是纸质或正式电子合同，双方实名签署，我手里有一份",
+  "押金数额、返还时间、扣减情形，三条都写进了合同",
+  "房租走银行转账并备注“房租”，没有把现金交给个人",
+  "入住当天拍照录像，水电燃气表读数全部留存",
+  "确认没有“租金贷”“分期付”之类的贷款协议混在合同里",
+  "看过消防通道、燃气和线路，确认不是隔断群租",
+  "知道即使房东不备案，我自己也可以去办合同备案"
+];
+
+/* ================= 渲染：日记 ================= */
+const wrap = document.getElementById('cardwrap');
+DIARY.forEach((it,i)=>{
+  const d = document.createElement('article');
+  d.className = 'dcard' + (i===0?' on':'');
+  d.innerHTML = `<div class="dt"><span>${it.d}</span><span class="w">${it.w}</span></div>
+    <div class="rule"></div>
+    <div class="txt">${it.txt}</div>
+    <div class="chips">${it.chips.map(c=>`<div class="chip">${c}</div>`).join('')}</div>
+    <div class="note">${it.note}</div>`;
+  wrap.appendChild(d);
+});
+let di = 0;
+const cards = [...wrap.children];
+const dcnt = document.getElementById('dcnt'), dtrack = document.getElementById('dtrack');
+function goDiary(n){
+  di = Math.max(0, Math.min(DIARY.length-1, n));
+  cards.forEach((c,i)=>c.classList.toggle('on', i===di));
+  dcnt.textContent = (di+1) + ' / ' + DIARY.length;
+  dtrack.style.width = ((di+1)/DIARY.length*100) + '%';
+}
+document.getElementById('dprev').onclick = ()=>goDiary(di-1);
+document.getElementById('dnext').onclick = ()=>goDiary(di+1);
+let tx0 = null;
+wrap.addEventListener('touchstart', e=>{ tx0 = e.touches[0].clientX; }, {passive:true});
+wrap.addEventListener('touchend', e=>{
+  if(tx0===null) return;
+  const dx = e.changedTouches[0].clientX - tx0;
+  if(Math.abs(dx) > 42) goDiary(di + (dx<0?1:-1));
+  tx0 = null;
+}, {passive:true});
+goDiary(0);
+
+/* ================= 渲染：踩坑榜 ================= */
+const bars = document.getElementById('bars');
+PITS.forEach(p=>{
+  const b = document.createElement('button');
+  b.className = 'brow rv';
+  b.style.setProperty('--w', (p.p/55*100).toFixed(1)+'%');
+  b.innerHTML = `<div class="bl"><span>${p.t}</span><b>${p.p.toFixed(2)}%</b></div>
+    <div class="btrack"><i class="bfill"></i></div>
+    <div class="bcase"><p>${p.c}</p></div>`;
+  b.onclick = ()=>b.classList.toggle('open');
+  bars.appendChild(b);
+});
+
+/* ================= 计算器 ================= */
+const salary = document.getElementById('salary'), rent = document.getElementById('rent');
+const salaryV = document.getElementById('salaryV'), rentV = document.getElementById('rentV');
+const ring = document.getElementById('ring'), ratioEl = document.getElementById('ratio');
+const verdict = document.getElementById('verdict'), vtext = document.getElementById('vtext');
+const c1 = document.getElementById('c1'), c2 = document.getElementById('c2'), c3 = document.getElementById('c3'), cin = document.getElementById('cin');
+
+function fmt(n){ return n.toLocaleString('zh-CN'); }
+
+function calc(){
+  const s = +salary.value, r = +rent.value;
+  salaryV.innerHTML = fmt(s) + '<span>元</span>';
+  rentV.innerHTML = fmt(r) + '<span>元</span>';
+  const ratio = r / s * 100;
+  const deg = Math.min(ratio, 100) / 100 * 360;
+  let col = '#3E6E50', tag = '相对宽松', txt = '';
+  if(ratio >= 20 && ratio < 30){ col = '#C08A2E'; tag = '理性区间'; }
+  if(ratio >= 30 && ratio < 40){ col = '#C2662F'; tag = '明显偏紧'; }
+  if(ratio >= 40){ col = '#B0422C'; tag = '警戒区'; }
+  if(ratio < 20){ col = '#3E6E50'; tag = '相对宽松'; }
+  ring.style.background = `conic-gradient(${col} 0deg, ${col} ${deg}deg, rgba(120,100,70,.14) ${deg}deg)`;
+  ratioEl.innerHTML = ratio.toFixed(0) + '<i>%</i>';
+  verdict.querySelector('.tag').textContent = tag;
+  verdict.querySelector('.tag').style.color = col;
+  verdict.querySelector('.tag').style.background = col + '18';
+
+  if(ratio < 20){
+    txt = '在国际通行的租房负担标准里，租金占收入 30% 以内被视为可承受。你现在的位置很安全，但要注意——预算宽松往往意味着你可能在为“更好的房子”多付钱，先确认它真的更好。';
+  } else if(ratio < 30){
+    txt = '这是最常见的区间：广州 54.15% 的毕业生租金收入比落在 20%–30%。它不算危险，但意味着你每月可支配的钱被固定切走了一块，任何一次押金被扣、一次涨租，都会直接压到这个比例上。';
+  } else if(ratio < 40){
+    txt = '已经偏紧。广州的调查里，租金收入比达到 40% 以上的毕业生只有约 5.67%——你比多数人吃力。此时“押一付三”的一次性支出往往需要借钱或向家里开口。';
+  } else {
+    txt = '进入警戒区。这个比例下，一次失业、一次生病、一次押金不退，都可能让你当月无法周转。如果还在看房阶段，优先考虑通勤换租金，而不是压缩吃饭的钱。';
+  }
+  vtext.textContent = txt;
+
+  const dep = r * 4, fee = Math.round(r * 0.5), total = dep + fee;
+  c1.textContent = fmt(dep) + ' 元';
+  c2.textContent = fmt(fee) + ' 元';
+  c3.textContent = fmt(total) + ' 元';
+  const months = total / s;
+  cin.innerHTML = `相当于你 <b>${months.toFixed(1)} 个月</b>的税后工资一次性支出。而 72.92% 的毕业生，月租预算本身就不超过 1500 元。`;
+}
+salary.addEventListener('input', calc);
+rent.addEventListener('input', calc);
+calc();
+
+/* ================= 押金小测 ================= */
+let qi = 0, score = 0, answered = false;
+const qtitle = document.getElementById('qtitle'), qopts = document.getElementById('qopts'),
+      qfb = document.getElementById('qfb'), qnext = document.getElementById('qnext'),
+      qidx = document.getElementById('qidx'), qlive = document.getElementById('qscore-live'),
+      qscoreBox = document.getElementById('qscore');
+
+function renderQ(){
+  const q = QUIZ[qi];
+  answered = false;
+  qidx.textContent = `第 ${qi+1} 题 / 共 ${QUIZ.length} 题`;
+  qtitle.textContent = q.q;
+  qfb.className = 'fb';
+  qnext.className = 'qnext';
+  qnext.textContent = (qi === QUIZ.length-1) ? '看结果 →' : '下一题 →';
+  qopts.innerHTML = '';
+  q.a.forEach((a,i)=>{
+    const btn = document.createElement('button');
+    btn.className = 'opt';
+    btn.textContent = a.t;
+    btn.onclick = ()=>{
+      if(answered) return;
+      answered = true;
+      [...qopts.children].forEach((b,j)=>{
+        b.disabled = true;
+        if(q.a[j].ok) b.classList.add('ok');
+        if(j===i && !a.ok) b.classList.add('bad');
+      });
+      if(a.ok){ score++; }
+      qlive.textContent = '得分 ' + score;
+      qfb.textContent = (a.ok ? '✓ ' : '✕ ') + a.f;
+      qfb.classList.add('show');
+      qnext.classList.add('show');
+    };
+    qopts.appendChild(btn);
+  });
+}
+qnext.onclick = ()=>{
+  if(qi < QUIZ.length-1){ qi++; renderQ(); }
+  else {
+    qopts.innerHTML = ''; qtitle.textContent = ''; qfb.className = 'fb'; qnext.className = 'qnext';
+    qidx.textContent = '测试完成'; qlive.textContent = '';
+    document.getElementById('qfinal').textContent = score + ' / ' + QUIZ.length;
+    const s = score === 3 ? '你对证据链和投诉渠道都很清楚。把这套流程讲给下一个找房的人听，比任何攻略都实用。'
+            : score === 2 ? '方向基本对，但有一题踩进了“忍一忍”或“先动手”的坑。押金纠纷的关键从来不是气势，而是证据和渠道。'
+            : score <= 1 ? '现实中，这个分数通常意味着押金会打水漂。好消息是：拍照片、留凭证、打一个电话，成本不到半小时。'
+            : '';
+    document.getElementById('qsum').textContent = s;
+    qscoreBox.classList.add('show');
+  }
+};
+document.getElementById('qretry').onclick = ()=>{
+  qi = 0; score = 0; qlive.textContent = '得分 0';
+  qscoreBox.classList.remove('show'); renderQ();
+};
+renderQ();
+
+/* ================= 自查清单 ================= */
+const clist = document.getElementById('clist');
+CHECKS.forEach((t,i)=>{
+  const el = document.createElement('div');
+  el.className = 'ck';
+  el.innerHTML = `<span class="box"></span><span class="tx">${t}</span>`;
+  el.onclick = ()=>{ el.classList.toggle('done'); updateMeter(); };
+  clist.appendChild(el);
+});
+const mv = document.getElementById('mv'), mtrack = document.getElementById('mtrack'), md = document.getElementById('md');
+function updateMeter(){
+  const done = clist.querySelectorAll('.ck.done').length;
+  const risk = Math.max(4, 100 - done * 12);
+  mv.innerHTML = risk + '<span>／100</span>';
+  mtrack.style.width = risk + '%';
+  const col = risk > 70 ? '#B0422C' : risk > 40 ? '#C08A2E' : '#3E6E50';
+  mv.style.color = col; mtrack.style.background = col;
+  md.textContent = done === 0
+    ? '八项都还没勾。这不是指责——38.72% 的人连一份有法律效力的合同都没拿到，多数人是“不知道要问”。'
+    : done < 4 ? `已完成 ${done} 项。缺的那几项，正好是纠纷发生时最关键的证据。`
+    : done < 7 ? `已完成 ${done} 项，风险已明显下降。剩下的是“备案”和“贷款协议”这类容易被忽略、但一旦出事就很难补救的项。`
+    : '八项齐全。在这个状态下，即使真的遇到押金纠纷，你手里的东西也足够让对方重新考虑。';
+}
+updateMeter();
+
+/* ================= 新规卡片 ================= */
+const lawcards = document.getElementById('lawcards');
+LAWS.forEach(l=>{
+  const c = document.createElement('div');
+  c.className = 'lc';
+  c.innerHTML = `<div class="inner">
+      <div class="f"><div class="n">${l.n}</div><div class="t">${l.t}</div><div class="tap">轻点查看 →</div></div>
+      <div class="b"><div>${l.b}</div><div style="font-size:10px;opacity:.6;letter-spacing:.1em">《住房租赁条例》</div></div>
+    </div>`;
+  c.onclick = ()=>c.classList.toggle('flip');
+  lawcards.appendChild(c);
+});
+
+/* ================= 滚动：进度、导航点、动效 ================= */
+const secs = [...document.querySelectorAll('section')];
+const dots = document.getElementById('dots');
+secs.forEach((s,i)=>{
+  const d = document.createElement('i');
+  d.title = s.dataset.name;
+  d.onclick = ()=>s.scrollIntoView({behavior:'smooth'});
+  dots.appendChild(d);
+});
+const pbar = document.getElementById('pbar'), pct = document.getElementById('pct');
+function onScroll(){
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  const p = Math.min(100, Math.max(0, window.scrollY / (h||1) * 100));
+  pbar.style.width = p + '%';
+  pct.textContent = String(Math.round(p)).padStart(2,'0') + '%';
+  let cur = 0;
+  secs.forEach((s,i)=>{ if(s.getBoundingClientRect().top < window.innerHeight*0.45) cur = i; });
+  [...dots.children].forEach((d,i)=>d.classList.toggle('on', i===cur));
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+
+const io = new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+}, {threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
